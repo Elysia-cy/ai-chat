@@ -1,0 +1,118 @@
+/* [project]/app/globals.css [app-client] (css) */
+:root {
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --ai: #f1f1f1;
+  --user: #2563eb;
+  --border: #e5e5e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111;
+    --fg: #eee;
+    --ai: #222;
+    --user: #3b6fe0;
+    --border: #333;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px / 1.6 system-ui, sans-serif;
+}
+
+.chat {
+  flex-direction: column;
+  max-width: 760px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+}
+
+.messages {
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 16px;
+  display: flex;
+  overflow-y: auto;
+}
+
+.empty {
+  opacity: .5;
+  margin: auto;
+}
+
+.msg {
+  display: flex;
+}
+
+.msg.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--ai);
+  border-radius: 14px;
+  max-width: 80%;
+  padding: 8px 14px;
+}
+
+.msg.user .bubble {
+  background: var(--user);
+  color: #fff;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.composer {
+  border-top: 1px solid var(--border);
+  gap: 8px;
+  padding: 12px 16px;
+  display: flex;
+}
+
+.composer textarea {
+  resize: none;
+  border: 1px solid var(--border);
+  color: inherit;
+  font: inherit;
+  background: none;
+  border-radius: 10px;
+  flex: 1;
+  max-height: 160px;
+  padding: 8px 12px;
+}
+
+.composer button {
+  background: var(--user);
+  color: #fff;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+}
+
+.composer button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/*# sourceMappingURL=app_globals_0yg4wg8plh8sv.css.map*/

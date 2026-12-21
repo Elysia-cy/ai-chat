@@ -1,34 +1,23 @@
-import os
-from dataclasses import dataclass
-
-from dotenv import load_dotenv
-
-# 加载 .env 文件中的环境变量
-load_dotenv()
-
-# 定义配置类，用于统一保存项目所需的配置参数
-# frozen=True 表示配置对象创建后不可修改
-@dataclass(frozen=True)
-class Settings:
-    api_key: str              # API 密钥
-    base_url: str             # API 请求地址
-    model: str                # 使用的模型名称
-    temperature: float = 0.7  # 控制模型输出的随机性
-    timeout: float = 60.0     # API 请求超时时间（秒）
-    max_retries: int = 2      # 请求失败后的最大重试次数
-
-# 获取指定的环境变量，如果不存在或为空则抛出异常
-def _require(name: str) -> str:
-    value = os.getenv(name)
-    if not value:
-        raise RuntimeError(f"缺少环境变量 {name}，请检查 .env")
-    return value
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-# 加载项目配置，并返回一个 Settings 配置对象
-def load_settings() -> Settings:
-    return Settings(
-        api_key=_require("API_KEY"),  # 获取 API 密钥，必须配置
-        base_url=os.getenv("BASE_URL", "https://api.deepseek.com"),  # 获取 API 地址，未配置时使用默认地址
-        model=_require("MODEL"),  # 获取模型名称，必须配置
-    )
+class Settings(BaseSettings):
+    """所有配置集中在此，从环境变量或 backend/.env 读取。缺少必填项会在启动时直接报错。"""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    llm_api_key: str                    # 必填
+    llm_base_url: str | None = None     # 兼容 OpenAI 协议的其他服务地址
+    llm_model: str = "gpt-4o-mini"
+    llm_timeout: float = 60.0           # 单次 LLM 请求超时（秒）
+
+    max_steps: int = 6                  # ReAct 最大循环次数，防止模型死循环
+    tool_timeout: float = 15.0          # 单个工具执行超时（秒）
+    memory_max_messages: int = 40       # 每个会话保留的最大消息数
+    memory_max_sessions: int = 1000     # 最多同时保留的会话数
+
+    cors_origins: list[str] = ["http://localhost:3000"]
+
+
+def get_settings() -> Settings:
+    return Settings()
